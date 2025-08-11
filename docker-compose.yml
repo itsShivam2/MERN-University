@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend
+    image: itsshivam2/mern-university-backend:1.0
+    container_name: backend
+    restart: always
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./backend/.env
+
+  frontend:
+    build: ./frontend
+    image: itsshivam2/mern-university-frontend:1.0
+    container_name: frontend
+    restart: always
+    ports:
+      - "3000:80"
+    env_file:
+      - ./frontend/.env
+    depends_on:
+      - backend
